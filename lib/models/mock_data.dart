@@ -5,31 +5,31 @@ class MockDataRepository {
   static final List<Student> _students = [
     Student(
       id: 'STU001',
-      name: 'Alexander James Mitchell',
+      name: 'Amina Mwangi',
       course: 'Computer Science',
       enrollmentDate: DateTime(2024, 1, 15),
     ),
     Student(
       id: 'STU002',
-      name: 'Jessica Marie Rodriguez',
+      name: 'Joseph Otieno',
       course: 'Business Administration',
       enrollmentDate: DateTime(2024, 2, 10),
     ),
     Student(
       id: 'STU003',
-      name: 'Christopher David Chen',
+      name: 'Wanjiru Njeri',
       course: 'Engineering',
       enrollmentDate: DateTime(2024, 1, 20),
     ),
     Student(
       id: 'STU004',
-      name: 'Emily Grace Williams',
+      name: 'Kevin Kamau',
       course: 'Data Science',
       enrollmentDate: DateTime(2023, 12, 5),
     ),
     Student(
       id: 'STU005',
-      name: 'Michael Anthony Thompson',
+      name: 'Susan Chebet',
       course: 'Software Development',
       enrollmentDate: DateTime(2024, 3, 1),
     ),
