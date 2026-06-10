@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../models/mock_data.dart';
+import '../database/db_helper.dart';
 
 /// Student Roster Screen - List view of all registered students
 class StudentRosterScreen extends StatefulWidget {
@@ -10,25 +10,37 @@ class StudentRosterScreen extends StatefulWidget {
 }
 
 class _StudentRosterScreenState extends State<StudentRosterScreen> {
-  late List<dynamic> _students;
+  List<Map<String, dynamic>> _students = [];
+  bool _isLoading = true;
   String _searchQuery = '';
 
   @override
   void initState() {
     super.initState();
-    _students = MockDataRepository.getStudents();
+    _loadStudents();
+  }
+
+  Future<void> _loadStudents() async {
+    final students = await DBHelper.instance.getStudents();
+    if (mounted) {
+      setState(() {
+        _students = students;
+        _isLoading = false;
+      });
+    }
   }
 
   /// Filters students based on search query
-  List<dynamic> _getFilteredStudents() {
+  List<Map<String, dynamic>> _getFilteredStudents() {
     if (_searchQuery.isEmpty) {
       return _students;
     }
-    return _students
-        .where((student) =>
-            student.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-            student.id.toLowerCase().contains(_searchQuery.toLowerCase()))
-        .toList();
+    final query = _searchQuery.toLowerCase();
+    return _students.where((student) {
+      final name = student['name']?.toString().toLowerCase() ?? '';
+      final id = student['id']?.toString().toLowerCase() ?? '';
+      return name.contains(query) || id.contains(query);
+    }).toList();
   }
 
   @override
@@ -142,19 +154,21 @@ class _StudentRosterScreenState extends State<StudentRosterScreen> {
           ),
           // Student List
           Expanded(
-            child: filteredStudents.isEmpty
-                ? _EmptyState(searchActive: _searchQuery.isNotEmpty)
-                : ListView.builder(
-                    padding: EdgeInsets.all(isTablet ? 24.0 : 12.0),
-                    itemCount: filteredStudents.length,
-                    itemBuilder: (context, index) {
-                      final student = filteredStudents[index];
-                      return _StudentListItem(
-                        student: student,
-                        index: index,
-                      );
-                    },
-                  ),
+            child: _isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : filteredStudents.isEmpty
+                    ? _EmptyState(searchActive: _searchQuery.isNotEmpty)
+                    : ListView.builder(
+                        padding: EdgeInsets.all(isTablet ? 24.0 : 12.0),
+                        itemCount: filteredStudents.length,
+                        itemBuilder: (context, index) {
+                          final student = filteredStudents[index];
+                          return _StudentListItem(
+                            student: student,
+                            index: index,
+                          );
+                        },
+                      ),
           ),
         ],
       ),
@@ -164,7 +178,7 @@ class _StudentRosterScreenState extends State<StudentRosterScreen> {
 
 /// Student List Item Widget
 class _StudentListItem extends StatelessWidget {
-  final dynamic student;
+  final Map<String, dynamic> student;
   final int index;
 
   const _StudentListItem({
@@ -175,6 +189,10 @@ class _StudentListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isTablet = MediaQuery.of(context).size.width > 600;
+    final name = student['name']?.toString() ?? 'Unknown';
+    final id = student['id']?.toString() ?? 'N/A';
+    final course = student['course']?.toString() ?? 'N/A';
+    final initial = name.isNotEmpty ? name.characters.first.toUpperCase() : '?';
 
     return Padding(
       padding: EdgeInsets.only(bottom: isTablet ? 12.0 : 8.0),
@@ -195,7 +213,7 @@ class _StudentListItem extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.03),
+                  color: Colors.black.withValues(alpha: 0.03),
                   blurRadius: 4,
                   offset: const Offset(0, 1),
                 ),
@@ -214,7 +232,7 @@ class _StudentListItem extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(
-                      student.name.characters.first.toUpperCase(),
+                      initial,
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
@@ -230,7 +248,7 @@ class _StudentListItem extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        student.name,
+                        name,
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -244,7 +262,7 @@ class _StudentListItem extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              student.id,
+                              id,
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
@@ -255,10 +273,9 @@ class _StudentListItem extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 4),
-                      Container(
-                        display: isTablet ? Display.flex : Display.none,
-                        child: Text(
-                          student.course,
+                      if (isTablet)
+                        Text(
+                          course,
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
@@ -267,7 +284,6 @@ class _StudentListItem extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                      ),
                     ],
                   ),
                 ),
@@ -316,9 +332,9 @@ class _StudentListItem extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
+                  const Text(
                     'Student Details',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF1F2937),
@@ -332,16 +348,17 @@ class _StudentListItem extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               // Details
-              _DetailRow(label: 'Full Name', value: student.name),
+              _DetailRow(label: 'Full Name', value: student['name']?.toString() ?? 'Unknown'),
               const SizedBox(height: 16),
-              _DetailRow(label: 'Student ID', value: student.id),
+              _DetailRow(label: 'Student ID', value: student['id']?.toString() ?? 'N/A'),
               const SizedBox(height: 16),
-              _DetailRow(label: 'Course', value: student.course),
+              _DetailRow(label: 'Course', value: student['course']?.toString() ?? 'N/A'),
               const SizedBox(height: 16),
               _DetailRow(
                 label: 'Enrollment Date',
-                value:
-                    '${student.enrollmentDate.year}-${student.enrollmentDate.month.toString().padLeft(2, '0')}-${student.enrollmentDate.day.toString().padLeft(2, '0')}',
+                value: student['enrollmentDate'] != null
+                    ? student['enrollmentDate'].toString()
+                    : 'N/A',
               ),
               const SizedBox(height: 28),
               // Action Buttons

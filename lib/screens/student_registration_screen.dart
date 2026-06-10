@@ -22,7 +22,7 @@ class _StudentRegistrationScreenState extends State<StudentRegistrationScreen> {
   String? _selectedCourse;
   bool _isSubmitting = false;
 
-  final List<String> _courseOptions = [
+  final List<String> _courseOptions = <String>[
     'Computer Science',
     'Business Administration',
     'Engineering',
@@ -242,12 +242,12 @@ class _StudentRegistrationScreenState extends State<StudentRegistrationScreen> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(
+                      const Text(
                         'Complete the form below to enroll a new student',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w400,
-                          color: const Color(0xFF6B7280),
+                          color: Color(0xFF6B7280),
                           letterSpacing: 0.2,
                         ),
                       ),
@@ -286,17 +286,17 @@ class _StudentRegistrationScreenState extends State<StudentRegistrationScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      const Text(
                         'Course',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
-                          color: const Color(0xFF374151),
+                          color: Color(0xFF374151),
                         ),
                       ),
                       const SizedBox(height: 8),
                       DropdownButtonFormField<String>(
-                        value: _selectedCourse,
+                        initialValue: _selectedCourse,
                         validator: FormValidator.validateCourse,
                         items: _courseOptions.map((course) {
                           return DropdownMenuItem(
@@ -428,8 +428,7 @@ class _FormField extends StatelessWidget {
     this.validator,
     required this.icon,
     this.keyboardType = TextInputType.text,
-    this.obscureText = false,
-  });
+  }) : obscureText = false;
 
   @override
   Widget build(BuildContext context) {
@@ -438,10 +437,10 @@ class _FormField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
-            color: const Color(0xFF374151),
+            color: Color(0xFF374151),
           ),
         ),
         const SizedBox(height: 8),

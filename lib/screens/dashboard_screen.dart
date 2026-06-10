@@ -86,11 +86,11 @@ class DashboardScreen extends StatelessWidget {
                   icon: Icons.book_outlined,
                   color: const Color(0xFF059669),
                 ),
-                _StatisticCard(
+                const _StatisticCard(
                   title: 'Completion Rate',
                   value: '92%',
                   icon: Icons.trending_up_outlined,
-                  color: const Color(0xFFF59E0B),
+                  color: Color(0xFFF59E0B),
                 ),
               ],
             ),
@@ -189,7 +189,7 @@ class _StatisticCard extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
@@ -204,7 +204,7 @@ class _StatisticCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, color: color, size: 24),
@@ -264,7 +264,7 @@ class _ActionCard extends StatelessWidget {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 6,
                 offset: const Offset(0, 2),
               ),

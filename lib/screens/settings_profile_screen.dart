@@ -13,7 +13,7 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
   // Profile Settings
   String _userName = 'Dr. Catherine Mitchell';
   String _userEmail = 'catherine.mitchell@institution.edu';
-  String _userRole = 'Administrator';
+  final String _userRole = 'Administrator';
 
   // App Settings
   bool _enableNotifications = true;
@@ -157,11 +157,11 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(
+                          const Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'Export Data',
                                   style: TextStyle(
                                     fontSize: 14,
@@ -169,8 +169,8 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                                     color: Color(0xFF1F2937),
                                   ),
                                 ),
-                                const SizedBox(height: 4),
-                                const Text(
+                                SizedBox(height: 4),
+                                Text(
                                   'Download your data in CSV format',
                                   style: TextStyle(
                                     fontSize: 12,
@@ -273,9 +273,9 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                     ),
                   ),
                   padding: const EdgeInsets.all(16),
-                  child: Column(
+                  child: const Column(
                     children: [
-                      const Text(
+                      Text(
                         'Application Version',
                         style: TextStyle(
                           fontSize: 12,
@@ -283,8 +283,8 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                           color: Color(0xFF6B7280),
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      const Text(
+                      SizedBox(height: 4),
+                      Text(
                         '1.0.0',
                         style: TextStyle(
                           fontSize: 14,
@@ -292,14 +292,14 @@ class _SettingsProfileScreenState extends State<SettingsProfileScreen> {
                           color: Color(0xFF1F2937),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8),
                       Text(
                         '© 2024 Institution Name. All rights reserved.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w400,
-                          color: const Color(0xFF9CA3AF),
+                          color: Color(0xFF9CA3AF),
                         ),
                       ),
                     ],
@@ -639,7 +639,7 @@ class _SettingToggle extends StatelessWidget {
         Switch(
           value: value,
           onChanged: onChanged,
-          activeColor: const Color(0xFF1E3A8A),
+          activeThumbColor: const Color(0xFF1E3A8A),
         ),
       ],
     );

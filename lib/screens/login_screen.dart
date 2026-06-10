@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../utils/validation.dart';
 import '../utils/app_routes.dart';
 
@@ -31,6 +32,9 @@ class _LoginScreenState extends State<LoginScreen> {
       
       // Simulate network request
       await Future.delayed(const Duration(milliseconds: 1500));
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('loggedIn', true);
       
       if (mounted) {
         setState(() => _isLoading = false);
@@ -267,12 +271,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 48),
                   // Footer
-                  Center(
+                  const Center(
                     child: Text(
                       '© 2024 Institution Name. All rights reserved.',
                       style: TextStyle(
                         fontSize: 12,
-                        color: const Color(0xFF9CA3AF),
+                        color: Color(0xFF9CA3AF),
                         fontWeight: FontWeight.w400,
                       ),
                     ),
